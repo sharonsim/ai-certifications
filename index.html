@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fluency Certifications</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f1f4f9;--surface:#ffffff;--sunk:#e4e9f0;--fg:#111827;--muted:#4b5563;--line:#d1d5db;
+  --accent:#1e3a5f;--accent-soft:#dbeafe;--band:#0f1b2d;--band-fg:#f0f4fa;--band-muted:#94a3b8;
+  --cat-literacy:#0891b2;--cat-literacy-soft:#cffafe;
+  --cat-fluency:#059669;--cat-fluency-soft:#d1fae5;
+  --cat-proficiency:#7c3aed;--cat-proficiency-soft:#ede9fe;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif;--r:12px;
+  --shadow:0 1px 2px rgba(15,27,45,.06),0 6px 20px rgba(15,27,45,.06);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0b1120;--surface:#141c2e;--sunk:#1a2540;--fg:#e2e8f0;--muted:#94a3b8;--line:#2d3a52;
+  --accent:#60a5fa;--accent-soft:#1e3a5f;--band:#070d1a;--band-fg:#f0f4fa;--band-muted:#7c8db5;
+  --cat-literacy:#22d3ee;--cat-literacy-soft:#164e63;
+  --cat-fluency:#34d399;--cat-fluency-soft:#064e3b;
+  --cat-proficiency:#a78bfa;--cat-proficiency-soft:#2e1065;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px}
+.brand{font:600 16px var(--display);margin-right:auto;text-decoration:none;color:var(--fg)}
+.brand small{display:block;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{font:500 13px var(--body);padding:5px 12px;border:0;cursor:pointer;background:none;color:var(--muted)}
+.lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.hero{background:var(--band);color:var(--band-fg)}
+.hero .wrap{padding:34px 20px 30px;display:flex;flex-direction:column;gap:12px}
+.hero h1{font-size:clamp(24px,4vw,36px)}
+.hero .eyebrow{color:var(--band-muted);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.hero .lead{color:var(--band-muted);font-size:16px;max-width:60ch;margin:0}
+main{padding:30px 0 60px}
+.section{margin-bottom:40px}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.cat-tag{font-size:13px;font-weight:600;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.cat-tag.literacy{background:var(--cat-literacy-soft);color:var(--cat-literacy)}
+.cat-tag.fluency{background:var(--cat-fluency-soft);color:var(--cat-fluency)}
+.cat-tag.proficiency{background:var(--cat-proficiency-soft);color:var(--cat-proficiency)}
+.section-desc{font-size:14px;color:var(--muted);margin:0 0 16px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
+.cert-rank{font:600 20px var(--display);color:var(--accent);min-width:28px;text-align:center;padding-top:2px}
+.cert-body{flex:1;min-width:0}
+.cert-name{font:500 15px var(--body);margin-bottom:2px}
+.cert-name-zh{font-size:13px;color:var(--muted)}
+.cert-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.cert-meta span{display:flex;align-items:center;gap:4px}
+.cert-note{font-size:12px;color:var(--muted);font-style:italic;margin-top:4px}
+.chart-section{margin-top:50px}
+.chart-section h2{font-size:22px;margin-bottom:6px}
+.chart-desc{font-size:14px;color:var(--muted);margin:0 0 20px}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.chart-cell{text-align:center}
+.chart-cell h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.chart-cell canvas{max-height:180px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:20px;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.footnote{font-size:12px;color:var(--muted);margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav class="bar"><div class="wrap">
+  <a href="#" class="brand" id="brand"><small id="brand-sub"></small><span id="brand-title"></span></a>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="hero-title"></h1>
+  <p class="lead" id="hero-lead"></p>
+</div></header>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap"><p class="footnote" id="footnote"></p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var curLang = (function(){try{return localStorage.getItem('cert-lang')||'en'}catch(e){return 'en'}})();
+
+var L = {
+  en: {
+    brandSub: 'Internal review · confidential',
+    brandTitle: 'AI Fluency Certifications',
+    eyebrow: 'Research',
+    heroTitle: 'AI certifications for non-technical professionals',
+    heroLead: 'The certifications that non-technical professionals are learning, preparing for and getting certified in — categorised by AI literacy, fluency and proficiency.',
+    literacy: 'AI literacy',
+    literacyDesc: 'Understanding what AI is, basic concepts, awareness, ethics',
+    fluency: 'AI fluency',
+    fluencyDesc: 'Using AI tools effectively in daily work, prompt engineering, practical application',
+    proficiency: 'AI proficiency',
+    proficiencyDesc: 'Strategy, governance, leading AI initiatives, assessing AI output quality',
+    regionalTitle: 'Certification demand by region',
+    regionalDesc: 'Estimated from enrollment data, government programs, job postings and vendor presence',
+    footnote: 'Estimated from Coursera enrollment, Credly badges, government programs and market signals. Most vendors do not publish exact figures. Microsoft AI-900 retired June 2026, replaced by AI-901.',
+    free: 'Free',
+    proctored: 'Proctored',
+    learners: 'learners',
+    topGlobal: '#1 globally',
+    fastestGrowing: 'Fastest growing',
+    topMEEU: '#1 in Middle East & Europe',
+    forLeaders: 'For leaders',
+    topSGAPAC: '#1 in Singapore & APAC',
+    partnerNote: 'Available through the Claude Partner Network (free to join)'
+  },
+  zh: {
+    brandSub: '内部评审 · 机密',
+    brandTitle: 'AI流利度认证',
+    eyebrow: '研究',
+    heroTitle: '非技术岗位的AI认证',
+    heroLead: '这些是非技术专业人士正在学习、备考和获取的AI认证 —— 按AI素养、AI流利度和AI熟练度分类。',
+    literacy: 'AI literacy（AI素养）',
+    literacyDesc: '了解AI是什么、基本概念、认知、伦理',
+    fluency: 'AI fluency（AI流利度）',
+    fluencyDesc: '有效使用AI工具、提示词工程、实际应用',
+    proficiency: 'AI proficiency（AI熟练度）',
+    proficiencyDesc: 'AI战略、治理、领导AI项目、评估AI输出质量',
+    regionalTitle: '各地区认证需求',
+    regionalDesc: '根据注册数据、政府项目、招聘需求及供应商布局估算',
+    footnote: '根据Coursersa注册数据、Credly徽章、政府项目和市场信号估算。大多数供应商未公布确切数据。微软AI-900已于2026年6月退役，替代考试为AI-901。',
+    free: '免费',
+    proctored: '监考',
+    learners: '学习者',
+    topGlobal: '全球最热门',
+    fastestGrowing: '增长最快',
+    topMEEU: '中东和欧洲最热门',
+    forLeaders: '面向管理者',
+    topSGAPAC: '新加坡和亚太最强',
+    partnerNote: '通过Claude Partner Network提供（免费加入）'
+  }
+};
+
+var CERTS = [
+  {cat:'literacy',rank:1,name:'DeepLearning.AI — AI For Everyone (Andrew Ng)',zh:'深度学习AI — 人人都能学的AI（吴恩达）',meta:['Coursera','~$49/mo'],note_en:'~2.7M learners',note_zh:'~270万学习者'},
+  {cat:'literacy',rank:2,name:'IBM — AI Fundamentals (SkillsBuild)',zh:'IBM — AI基础（SkillsBuild）',meta_en:['Free','Credly badge'],meta_zh:['免费','Credly徽章']},
+  {cat:'literacy',rank:3,name:'Microsoft — Azure AI Fundamentals (AI-901)',zh:'微软 — Azure AI基础（AI-901）',meta_en:['Proctored','$165'],meta_zh:['监考','$165'],note_key:'topMEEU'},
+  {cat:'fluency',rank:1,name:'Google — AI Essentials',zh:'谷歌 — AI基础课程',meta:['Coursera','~$49/mo'],note_en:'~3M+ learners · #1 globally',note_zh:'~300万+学习者 · 全球最热门'},
+  {cat:'fluency',rank:2,name:'Anthropic — AI Fluency: Framework & Foundations',zh:'Anthropic — AI流利度：框架与基础',meta_en:['Free','Skilljar'],meta_zh:['免费','Skilljar'],note_en:'4D framework · Fastest growing',note_zh:'4D框架 · 增长最快'},
+  {cat:'fluency',rank:3,name:'Anthropic — Claude Certified Associate — Foundations (CCAO-F)',zh:'Anthropic — Claude认证助理 — 基础（CCAO-F）',meta_en:['Proctored','$99'],meta_zh:['监考','$99'],note_key:'partnerNote'},
+  {cat:'proficiency',rank:1,name:'Google — Cloud Generative AI Leader',zh:'谷歌 — 云端生成式AI领导者',meta_en:['Proctored','$99'],meta_zh:['监考','$99'],note_key:'forLeaders'},
+  {cat:'proficiency',rank:2,name:'Amazon — AWS Certified AI Practitioner',zh:'亚马逊 — AWS认证AI从业者',meta_en:['Proctored','$100'],meta_zh:['监考','$100'],note_key:'topSGAPAC'}
+];
+
+var REGIONS = {
+  US:       {en:'US',        zh:'美国',     data:[30,25,18,12,2,4,8,1]},
+  SG:       {en:'Singapore', zh:'新加坡', data:[25,15,20,20,8,5,5,2]},
+  APAC:     {en:'APAC (excl. China)',zh:'亚太（不含中国）',data:[25,15,20,22,8,5,3,2]},
+  ME:       {en:'Middle East',zh:'中东',     data:[18,12,30,20,5,8,4,3]},
+  EU:       {en:'Europe',    zh:'欧洲',     data:[26,21,29,12,6,3,2,1]}
+};
+
+var SERIES_LABELS = ['Google AI Essentials','AI For Everyone','Microsoft AI-901','AWS AI Practitioner','IBM SkillsBuild','Google Cloud Gen AI Leader','Anthropic AI Fluency','Anthropic CCAO-F'];
+var SERIES_COLORS = ['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'];
+
+function t(k){return L[curLang][k]||L.en[k]||k}
+
+function render(){
+  document.getElementById('brand-sub').textContent = t('brandSub');
+  document.getElementById('brand-title').textContent = t('brandTitle');
+  document.getElementById('eyebrow').textContent = t('eyebrow');
+  document.getElementById('hero-title').textContent = t('heroTitle');
+  document.getElementById('hero-lead').textContent = t('heroLead');
+  document.getElementById('footnote').textContent = t('footnote');
+
+  var html = '';
+  var cats = ['literacy','fluency','proficiency'];
+  cats.forEach(function(cat){
+    html += '<div class="section"><div class="section-head"><span class="cat-tag '+cat+'">'+t(cat)+'</span></div>';
+    html += '<p class="section-desc">'+t(cat+'Desc')+'</p>';
+    CERTS.forEach(function(c){
+      if(c.cat !== cat) return;
+      var meta = curLang==='zh' ? (c.meta_zh||c.meta) : (c.meta_en||c.meta);
+      var note = '';
+      if(c.note_key) note = t(c.note_key);
+      else if(curLang==='zh' && c.note_zh) note = c.note_zh;
+      else if(c.note_en) note = c.note_en;
+      html += '<div class="cert"><div class="cert-rank">'+c.rank+'</div><div class="cert-body">';
+      html += '<div class="cert-name">'+c.name+'</div>';
+      html += '<div class="cert-name-zh">'+c.zh+'</div>';
+      html += '<div class="cert-meta">';
+      meta.forEach(function(m){html += '<span>'+m+'</span>'});
+      html += '</div>';
+      if(note) html += '<div class="cert-note">'+note+'</div>';
+      html += '</div></div>';
+    });
+    html += '</div>';
+  });
+
+  html += '<div class="chart-section"><h2>'+t('regionalTitle')+'</h2>';
+  html += '<p class="chart-desc">'+t('regionalDesc')+'</p>';
+  html += '<div class="legend">';
+  SERIES_LABELS.forEach(function(s,i){
+    html += '<span><i style="background:'+SERIES_COLORS[i]+'"></i>'+s+'</span>';
+  });
+  html += '</div>';
+  html += '<div class="chart-grid">';
+  Object.keys(REGIONS).forEach(function(key){
+    var r = REGIONS[key];
+    var label = curLang==='zh' ? r.zh : r.en;
+    html += '<div class="chart-cell"><h3>'+label+'</h3><div style="position:relative;height:180px"><canvas id="chart-'+key+'" role="img" aria-label="'+label+' certification demand"></canvas></div></div>';
+  });
+  html += '</div></div>';
+
+  document.getElementById('main').innerHTML = html;
+
+  var isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+  var border = isDark ? '#151515' : '#ffffff';
+  Object.keys(REGIONS).forEach(function(key){
+    var el = document.getElementById('chart-'+key);
+    if(!el) return;
+    new Chart(el, {
+      type:'doughnut',
+      data:{labels:SERIES_LABELS,datasets:[{data:REGIONS[key].data,backgroundColor:SERIES_COLORS,borderColor:border,borderWidth:1.5}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'45%',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+Math.round(ctx.parsed)+'%'}}}}}
+    });
+  });
+}
+
+document.querySelector('.lang-toggle').addEventListener('click',function(e){
+  var b = e.target.closest('button[data-lang]');
+  if(!b || b.dataset.lang===curLang) return;
+  curLang = b.dataset.lang;
+  try{localStorage.setItem('cert-lang',curLang)}catch(e){}
+  [].forEach.call(document.querySelectorAll('.lang-toggle button'),function(x){
+    x.setAttribute('aria-pressed',String(x.dataset.lang===curLang));
+  });
+  render();
+});
+
+(function(){
+  [].forEach.call(document.querySelectorAll('.lang-toggle button'),function(x){
+    x.setAttribute('aria-pressed',String(x.dataset.lang===curLang));
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>
